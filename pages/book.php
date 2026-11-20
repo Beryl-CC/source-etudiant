@@ -1,5 +1,7 @@
 <?php
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
+require DOCUMENT_ROOT . "/database/database.php";
 /**
  * CE FICHIER DOIT AFFICHER UN LIVRE. 
  */
@@ -37,9 +39,6 @@ if (!$book_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-
-require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère le livre.
@@ -83,7 +82,7 @@ $heading = $book['title'];
 <body>
     <header class="header">
         <div class="header__container">
-            <a href="index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
+            <a href="/index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
             <h1>
                 <?= $heading ?>
             </h1>
@@ -96,7 +95,7 @@ $heading = $book['title'];
     <main>
         <section>
             <h2><?= $book['subtitle'] ?></h2>
-            <h3><a href="author.php?id=<?= $book['author_id'] ?>"><i><?= $book['name'] ?></i></a></h3>
+            <h3><a href="/pages/author.php?id=<?= $book['author_id'] ?>"><i><?= $book['name'] ?></i></a></h3>
             <p><?= $book['description'] ?></p>
             <p>Édition <?= $book['publisher'] ?> | date <?= $book['published'] ?> | p. <?= $book['pages'] ?></p>
             <a href="<?= $book['website'] ?>">site internet</a>

@@ -1,5 +1,7 @@
 <?php
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
+require DOCUMENT_ROOT . "/database/database.php";
 /**
  * CE FICHIER DOIT SUPPRIMER UN LIVRE. 
  */
@@ -37,9 +39,6 @@ if (!$book_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-
-require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère le livre.
