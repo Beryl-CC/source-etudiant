@@ -1,5 +1,5 @@
 <?php
-
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 /**
  * CE FICHIER EST LA PAGE D'ACCUEIL DU SITE. ELLE DOIT AFFICHER LA LISTE DES LIVRES DISPONIBLES DANS NOTRE BIBLIOTHEQUE.
  * 
@@ -14,11 +14,7 @@
  */
 
 
-$pdo = new PDO('sqlite:' . __DIR__ . '\database.sqlite', null, null, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
-
+require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère la liste des livres.

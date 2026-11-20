@@ -37,10 +37,9 @@ if (!$author_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-$pdo = new PDO('sqlite:' . __DIR__ . '\database.sqlite', null, null, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
+
+require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère l'auteur.
