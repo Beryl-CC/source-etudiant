@@ -1,5 +1,5 @@
 <?php
-
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 /**
  * CE FICHIER EST LA PAGE D'ACCUEIL DU SITE. ELLE DOIT AFFICHER LA LISTE DES LIVRES DISPONIBLES DANS NOTRE BIBLIOTHEQUE.
  * 
@@ -14,11 +14,7 @@
  */
 
 
-$pdo = new PDO('sqlite:' . __DIR__ . '\database.sqlite', null, null, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
-
+require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère la liste des livres.
@@ -68,7 +64,7 @@ $heading = 'Catalogue des livres';
                 </h2>
                 <!-- on crée un lien vers la page d'un auteur -->
                 <div class="book-card__body">
-                    <h3 class="book-card__subheading"><a href="author.php?id=<?= $book['author_id'] ?>">
+                    <h3 class="book-card__subheading"><a href="/pages/author.php?id=<?= $book['author_id'] ?>">
                             <i>
                                 <?= $book['name'] ?>
                             </i>
@@ -79,7 +75,7 @@ $heading = 'Catalogue des livres';
                     </p>
                 </div>
                 <div class="book-card__footer">
-                    <a href="book.php?id=<?= $book['id'] ?>">En savoir plus</a>
+                    <a href="/pages/book.php?id=<?= $book['id'] ?>">En savoir plus</a>
                     <form id="form-<?= $book['id'] ?>" action="delete-book.php" method="post">
                         <input type="hidden" name="id" value="<?= $book['id'] ?>">
                         <button>Supprimer</button>

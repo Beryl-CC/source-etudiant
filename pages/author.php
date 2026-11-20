@@ -1,5 +1,7 @@
 <?php
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
+require DOCUMENT_ROOT . "/database/database.php";
 /**
  * CE FICHIER DOIT AFFICHER UN AUTEUR ET SES LIVRES. 
  */
@@ -37,10 +39,7 @@ if (!$author_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-$pdo = new PDO('sqlite:' . __DIR__ . '\database.sqlite', null, null, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
+
 
 /**
  * 2. On récupère l'auteur.
@@ -93,14 +92,14 @@ $heading = $author['name'];
     <title>
         <?= $title ?>
     </title>
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
     <script defer src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
     <header class="header">
         <div class="header__container">
-            <a href="index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
+            <a href="/index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
             <h1>
                 <?= $heading ?>
             </h1>
@@ -120,7 +119,7 @@ $heading = $author['name'];
             <h2>Ouvrages publiés </h2>
             <ul>
                 <?php foreach ($books as $book): ?>
-                    <li><a href="book.php?id=<?= $book['id'] ?>">
+                    <li><a href="/pages/book.php?id=<?= $book['id'] ?>">
                             <?= $book['title'] ?>
                         </a>
                     </li>
