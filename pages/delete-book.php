@@ -1,4 +1,5 @@
 <?php
+
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
 require DOCUMENT_ROOT . "/database/database.php";
@@ -57,5 +58,5 @@ $stmt->execute([$book_id]);
  * On redirige vers le catalogue de livres
  */
 
-header('Location: index.php');
+header('Location: /index.php');
 exit();
