@@ -92,7 +92,7 @@ $heading = $author['name'];
     <title>
         <?= $title ?>
     </title>
-    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
     <script defer src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
