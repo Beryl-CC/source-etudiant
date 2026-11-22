@@ -1,5 +1,10 @@
 <?php
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
+require DOCUMENT_ROOT . "/database/database.php";
+require DOCUMENT_ROOT . "/function/get-id.php";
+require DOCUMENT_ROOT . "/function/authors.php";
+require DOCUMENT_ROOT . "/function/books.php";
 /**
  * CE FICHIER DOIT AFFICHER UN AUTEUR ET SES LIVRES. 
  */
@@ -16,19 +21,8 @@
  * 1. On récupère le paramètre d'url id
  */
 // on déclare la variable qui va récevoir l'id et on l'initialise avec rien.
-$author_id = null;
 
-// on vérifie l'existance d'un paramètre id, non null, de type numérique
-if (!empty($_GET['id']) && ctype_digit($_GET['id'])) {
-    // on nettoie le paramètre pour se protéger contre les injections de code.
-    $author_id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
-}
-
-// s'il n'existe pas de paramètre, on affiche le message d'erreur
-
-if (!$author_id) {
-    die("Vous devez définir un paramètre id valide dans l'url");
-}
+$author_id = getId();
 
 /**
  * 2. Connexion à une base données mysql avec PDO.
@@ -37,10 +31,7 @@ if (!$author_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-$pdo = new PDO('mysql:dbname=library;host=localhost;charset=utf8', 'root', '', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
+
 
 /**
  * 2. On récupère l'auteur.
@@ -48,15 +39,13 @@ $pdo = new PDO('mysql:dbname=library;host=localhost;charset=utf8', 'root', '', [
 
 // on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
 
-$stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
 
-// on exécute la requête en précisant la valeur du paramètre
+$author = getAuthors($author_id);
 
-$stmt->execute([$author_id]);
-
-//  on extrait les données de la réponse réçue.
-
-$author = $stmt->fetch();
+if (!$author) {
+    http_response_code(404);
+    die('Auteur introuvable');
+}
 
 /**
  * 2. On récupère les livres de l'auteur.
@@ -64,15 +53,8 @@ $author = $stmt->fetch();
 
 // on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
 
-$stmt = $pdo->prepare('SELECT * FROM `books` WHERE `books`.`author_id` = ?');
 
-// on exécute la requête en précisant la valeur du paramètre
-
-$stmt->execute([$author['id']]);
-
-//  on extrait les données de la réponse réçue.
-
-$books = $stmt->fetchAll();
+$books = getBooksByAuthor($author_id);
 
 
 /**
@@ -81,26 +63,16 @@ $books = $stmt->fetchAll();
 $title = $author['name'];
 
 $heading = $author['name'];
+
+
+require DOCUMENT_ROOT . "/templates/header.php";
+
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <?= $title ?>
-    </title>
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <script defer src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
 
 <body>
     <header class="header">
         <div class="header__container">
-            <a href="index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
+            <a href="/index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
             <h1>
                 <?= $heading ?>
             </h1>
@@ -120,7 +92,7 @@ $heading = $author['name'];
             <h2>Ouvrages publiés </h2>
             <ul>
                 <?php foreach ($books as $book): ?>
-                    <li><a href="book.php?id=<?= $book['id'] ?>">
+                    <li><a href="/pages/book.php?id=<?= $book['id'] ?>">
                             <?= $book['title'] ?>
                         </a>
                     </li>
@@ -129,11 +101,12 @@ $heading = $author['name'];
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; <?= date('Y') ?></p>
-        <div>Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from <a
-                href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></div>
-    </footer>
+<?php
+
+    require DOCUMENT_ROOT . "/templates/footer.php";
+
+?>
+
 </body>
 
 </html>

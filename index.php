@@ -1,5 +1,5 @@
 <?php
-
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 /**
  * CE FICHIER EST LA PAGE D'ACCUEIL DU SITE. ELLE DOIT AFFICHER LA LISTE DES LIVRES DISPONIBLES DANS NOTRE BIBLIOTHEQUE.
  * 
@@ -14,11 +14,7 @@
  */
 
 
-$pdo = new PDO('sqlite:' . __DIR__ . '\database.sqlite', null, null, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
-
+require DOCUMENT_ROOT . "/database/database.php";
 
 /**
  * 2. On récupère la liste des livres.
@@ -39,19 +35,11 @@ $books = $stmt->fetchAll();
 $title = 'Accueil';
 
 $heading = 'Catalogue des livres';
+
+
+require DOCUMENT_ROOT . "/templates/header.php";
+
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?></title>
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <script defer src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
 
 <body>
     <header class="header">
@@ -68,7 +56,7 @@ $heading = 'Catalogue des livres';
                 </h2>
                 <!-- on crée un lien vers la page d'un auteur -->
                 <div class="book-card__body">
-                    <h3 class="book-card__subheading"><a href="author.php?id=<?= $book['author_id'] ?>">
+                    <h3 class="book-card__subheading"><a href="/pages/author.php?id=<?= $book['author_id'] ?>">
                             <i>
                                 <?= $book['name'] ?>
                             </i>
@@ -79,8 +67,8 @@ $heading = 'Catalogue des livres';
                     </p>
                 </div>
                 <div class="book-card__footer">
-                    <a href="book.php?id=<?= $book['id'] ?>">En savoir plus</a>
-                    <form id="form-<?= $book['id'] ?>" action="delete-book.php" method="post">
+                    <a href="/pages/book.php?id=<?= $book['id'] ?>">En savoir plus</a>
+                    <form id="form-<?= $book['id'] ?>" action="/pages/delete-book.php" method="post">
                         <input type="hidden" name="id" value="<?= $book['id'] ?>">
                         <button>Supprimer</button>
                     </form>
@@ -88,36 +76,13 @@ $heading = 'Catalogue des livres';
             </div>
         <?php endforeach; ?>
     </main>
-    <footer class="footer">
-        <p>&copy;<?= date('Y') ?></p>
-        <div>Icons made by <a href="https://www.freepik.com" title="Freepik">Freepik</a> from <a
-                href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></div>
-    </footer>
-    <script>
-        // on attend le chargement du DOM avec d'exécuter le code js
-        window.addEventListener('DOMContentLoaded', function () {
-            const forms = document.querySelectorAll('form');
-            forms.forEach(function (form) {
-                form.addEventListener('submit', function (e) {
-                    e.preventDefault();
+    
+<?php
 
-                    let form = e.currentTarget;
-                    Swal.fire({
-                        title: 'Suppression d\'un livre',
-                        text: 'Voulez vous supprimer définitivement le livre ?',
-                        icon: 'warning',
-                        confirmButtonText: 'Supprimer'
-                    }).then(function (isConfirm) {
-                        if (isConfirm) {
-                            console.log('suppression confirmée', form);
-                            // soumission du formulaire par le code
-                            form.submit();
-                        }
-                    });
-                })
-            });
-        })
-    </script>
+    require DOCUMENT_ROOT . "/templates/footer.php";
+
+?>
+    <script src="assets/js/script.js"></script>
 </body>
 
 </html>

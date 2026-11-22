@@ -1,5 +1,8 @@
 <?php
 
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
+
+require DOCUMENT_ROOT . "/database/database.php";
 /**
  * CE FICHIER DOIT SUPPRIMER UN LIVRE. 
  */
@@ -37,10 +40,6 @@ if (!$book_id) {
  * - Le mode de récupération des données par défault (tableau associatif).
  */
 
-$pdo = new PDO('mysql:dbname=library;host=localhost;charset=utf8', 'root', '', [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-]);
 
 /**
  * 2. On récupère le livre.
@@ -59,5 +58,5 @@ $stmt->execute([$book_id]);
  * On redirige vers le catalogue de livres
  */
 
-header('Location: index.php');
+header('Location: /index.php');
 exit();
