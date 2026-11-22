@@ -2,6 +2,8 @@
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
 require DOCUMENT_ROOT . "/database/database.php";
+require DOCUMENT_ROOT . "/function/get-id.php";
+require DOCUMENT_ROOT . "/function/books.php";
 /**
  * CE FICHIER DOIT AFFICHER UN LIVRE. 
  */
@@ -18,19 +20,8 @@ require DOCUMENT_ROOT . "/database/database.php";
  * 1. On récupère le paramètre d'url id
  */
 // on déclare la variable qui va récevoir l'id et on l'initialise avec rien.
-$book_id = null;
 
-// on vérifie l'existance d'un paramètre id, non null, de type numérique
-if (!empty($_GET['id']) && ctype_digit($_GET['id'])) {
-    // on nettoie le paramètre pour se protéger contre les injections de code.
-    $book_id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
-}
-
-// s'il n'existe pas de paramètre, on affiche le message d'erreur
-
-if (!$book_id) {
-    die("Vous devez définir un paramètre id valide dans l'url");
-}
+$book_id = getId();
 
 /**
  * 2. Connexion à une base données mysql avec PDO.
@@ -46,15 +37,13 @@ if (!$book_id) {
 
 // on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
 
-$stmt = $pdo->prepare('SELECT * FROM `books` INNER JOIN `authors` ON `books`.`author_id` = `authors`.`id` WHERE `books`.`id` = ?');
 
-// on exécute la requête en précisant la valeur du paramètre
+$book = getBooks($book_id);
 
-$stmt->execute([$book_id]);
-
-//  on extrait les données de la réponse réçue.
-
-$book = $stmt->fetch();
+if (!$book) {
+    http_response_code(404);
+    die('Livre introuvable');
+}
 
 
 /**

@@ -2,6 +2,9 @@
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
 require DOCUMENT_ROOT . "/database/database.php";
+require DOCUMENT_ROOT . "/function/get-id.php";
+require DOCUMENT_ROOT . "/function/authors.php";
+require DOCUMENT_ROOT . "/function/books.php";
 /**
  * CE FICHIER DOIT AFFICHER UN AUTEUR ET SES LIVRES. 
  */
@@ -18,19 +21,8 @@ require DOCUMENT_ROOT . "/database/database.php";
  * 1. On récupère le paramètre d'url id
  */
 // on déclare la variable qui va récevoir l'id et on l'initialise avec rien.
-$author_id = null;
 
-// on vérifie l'existance d'un paramètre id, non null, de type numérique
-if (!empty($_GET['id']) && ctype_digit($_GET['id'])) {
-    // on nettoie le paramètre pour se protéger contre les injections de code.
-    $author_id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
-}
-
-// s'il n'existe pas de paramètre, on affiche le message d'erreur
-
-if (!$author_id) {
-    die("Vous devez définir un paramètre id valide dans l'url");
-}
+$author_id = getId();
 
 /**
  * 2. Connexion à une base données mysql avec PDO.
@@ -47,15 +39,13 @@ if (!$author_id) {
 
 // on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
 
-$stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
 
-// on exécute la requête en précisant la valeur du paramètre
+$author = getAuthors($author_id);
 
-$stmt->execute([$author_id]);
-
-//  on extrait les données de la réponse réçue.
-
-$author = $stmt->fetch();
+if (!$author) {
+    http_response_code(404);
+    die('Auteur introuvable');
+}
 
 /**
  * 2. On récupère les livres de l'auteur.
@@ -63,15 +53,8 @@ $author = $stmt->fetch();
 
 // on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
 
-$stmt = $pdo->prepare('SELECT * FROM `books` WHERE `books`.`author_id` = ?');
 
-// on exécute la requête en précisant la valeur du paramètre
-
-$stmt->execute([$author['id']]);
-
-//  on extrait les données de la réponse réçue.
-
-$books = $stmt->fetchAll();
+$books = getBooksByAuthor($author_id);
 
 
 /**
