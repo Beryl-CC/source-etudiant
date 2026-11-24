@@ -1,10 +1,10 @@
 <?php
 
-function getAuthors(int $author_id) : array|false {
-    $pdo = require __DIR__ . '/../database/database.php';
+function getAuthors(int $author_id): array|false
+{
+    global $pdo;
 
     $stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
-    
     $stmt->execute([$author_id]);
 
     return $stmt->fetch();

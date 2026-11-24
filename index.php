@@ -1,22 +1,24 @@
 <?php
-// fichiers de config
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
-// models + controllers
+// config + helpers
+require_once DOCUMENT_ROOT . '/database/database.php';
+require_once DOCUMENT_ROOT . '/function/get-id.php';
+
 // models
-require_once DOCUMENT_ROOT . "/database/database.php";
-require_once DOCUMENT_ROOT . "/models/links.php";
-require_once DOCUMENT_ROOT . "/controllers/links.php";
+require_once DOCUMENT_ROOT . '/models/books.php';
+require_once DOCUMENT_ROOT . '/models/authors.php';
 
+// controllers
+require_once DOCUMENT_ROOT . '/controllers/books.php';
+require_once DOCUMENT_ROOT . '/controllers/authors.php';
 
-// get params
-$page = $_GET["page"] ?? "";
+$page = $_GET['page'] ?? '';
 
-// router
 match ($page) {
-    "", "home" => list_ctrl(),
-    "book" => book_ctrl(),
-    "author" => author_ctrl(),
-    "delete" => delete_ctrl(),
-    default => list_ctrl()
+    '', 'home' => list_ctrl(),
+    'book'     => book_ctrl(),
+    'author'   => author_ctrl(),
+    'delete'   => delete_ctrl(),
+    default    => list_ctrl()
 };

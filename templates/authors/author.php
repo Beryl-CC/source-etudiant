@@ -1,26 +1,4 @@
 <?php
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-
-require DOCUMENT_ROOT . "/database/database.php";
-require DOCUMENT_ROOT . "/function/get-id.php";
-require DOCUMENT_ROOT . "/function/authors.php";
-require DOCUMENT_ROOT . "/function/books.php";
-
-$author_id = getId();
-
-$author = getAuthors($author_id);
-
-if (!$author) {
-    http_response_code(404);
-    die('Auteur introuvable');
-}
-
-$books = getBooksByAuthor($author_id);
-
-$title = $author['name'];
-
-$heading = $author['name'];
-
 
 require DOCUMENT_ROOT . "/templates/header.php";
 
@@ -49,7 +27,7 @@ require DOCUMENT_ROOT . "/templates/header.php";
             <h2>Ouvrages publiés </h2>
             <ul>
                 <?php foreach ($books as $book): ?>
-                    <li><a href="/pages/book.php?id=<?= $book['id'] ?>">
+                    <li><a href="/index.php?page=book&id=<?= $book['id'] ?>">
                             <?= $book['title'] ?>
                         </a>
                     </li>

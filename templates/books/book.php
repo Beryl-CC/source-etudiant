@@ -1,13 +1,4 @@
 <?php
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-
-require DOCUMENT_ROOT . "/database/database.php";
-require DOCUMENT_ROOT . "/function/get-id.php";
-require DOCUMENT_ROOT . "/function/books.php";
-
-$title = $book['title'];
-
-$heading = $book['title'];
 
 require DOCUMENT_ROOT . "/templates/header.php";
 
@@ -29,7 +20,7 @@ require DOCUMENT_ROOT . "/templates/header.php";
     <main>
         <section>
             <h2><?= $book['subtitle'] ?></h2>
-            <h3><a href="/pages/author.php?id=<?= $book['author_id'] ?>"><i><?= $book['name'] ?></i></a></h3>
+            <h3><a href="/index.php?page=author&id=<?= $book['author_id'] ?>"><i><?= $book['name'] ?></i></a></h3>
             <p><?= $book['description'] ?></p>
             <p>Édition <?= $book['publisher'] ?> | date <?= $book['published'] ?> | p. <?= $book['pages'] ?></p>
             <a href="<?= $book['website'] ?>">site internet</a>
