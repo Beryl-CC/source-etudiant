@@ -1,41 +1,15 @@
 <?php
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-/**
- * CE FICHIER EST LA PAGE D'ACCUEIL DU SITE. ELLE DOIT AFFICHER LA LISTE DES LIVRES DISPONIBLES DANS NOTRE BIBLIOTHEQUE.
- * 
- * On devra se connecter à la base de données et récupérer une liste de livres triés par ordre alphabétique de titre. On va boucler sur la liste pour afficher chaque item de la liste.
- */
-
-/**
- * 1. Connexion à une base données mysql avec PDO.
- * On va créer une instance de PDO en précisant la source de données, les identifiants de connexion à la base base de données et deux options (facultatives)
- * - Le mode d'erreur exception : permet de léver des exceptions lorsqu'une erreur sql est rencontrée.
- * - Le mode de récupération des données par défault (tableau associatif).
- */
-
 
 require DOCUMENT_ROOT . "/database/database.php";
 
-/**
- * 2. On récupère la liste des livres.
- */
-
-// on utilise la méthode query car notre requête n'a pas besoin de paramètre.
-
 $stmt = $pdo->query('SELECT * FROM `books` INNER JOIN `authors` ON `books`.`author_id` = `authors`.`id`');
-
-//  on extrait les données de la réponse réçue.
 
 $books = $stmt->fetchAll();
 
-
-/**
- * On affiche la page
- */
 $title = 'Accueil';
 
 $heading = 'Catalogue des livres';
-
 
 require DOCUMENT_ROOT . "/templates/header.php";
 

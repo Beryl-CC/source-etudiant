@@ -5,40 +5,8 @@ require DOCUMENT_ROOT . "/database/database.php";
 require DOCUMENT_ROOT . "/function/get-id.php";
 require DOCUMENT_ROOT . "/function/authors.php";
 require DOCUMENT_ROOT . "/function/books.php";
-/**
- * CE FICHIER DOIT AFFICHER UN AUTEUR ET SES LIVRES. 
- */
-
-/**
- * On doit d'abord vérifier qu'il existe un paramètre id, sinon on affiche un message d'erreur.
- * 
- * Si le paramètre est trouvé, on va se connecter à la base de données et chercher le livre enregistrer avec cet id.
- * Si aucun livre n'est trouvé, on affiche une erreur 404
- * Sinon, on affiche le livre.
- */
-
-/**
- * 1. On récupère le paramètre d'url id
- */
-// on déclare la variable qui va récevoir l'id et on l'initialise avec rien.
 
 $author_id = getId();
-
-/**
- * 2. Connexion à une base données mysql avec PDO.
- * On va créer une instance de PDO en précisant la source de données, les identifiants de connexion à la base base de données et deux options (facultatives)
- * - Le mode d'erreur exception : permet de léver des exceptions lorsqu'une erreur sql est rencontrée.
- * - Le mode de récupération des données par défault (tableau associatif).
- */
-
-
-
-/**
- * 2. On récupère l'auteur.
- */
-
-// on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
-
 
 $author = getAuthors($author_id);
 
@@ -47,19 +15,8 @@ if (!$author) {
     die('Auteur introuvable');
 }
 
-/**
- * 2. On récupère les livres de l'auteur.
- */
-
-// on utilise la méthode prepare car notre requête a pas besoin d'un paramètre envoyé par l'utilisateur.
-
-
 $books = getBooksByAuthor($author_id);
 
-
-/**
- * On affiche la page
- */
 $title = $author['name'];
 
 $heading = $author['name'];
