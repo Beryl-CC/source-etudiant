@@ -1,13 +1,9 @@
 <?php
 
+// controllers/authors.php
 function author_ctrl()
 {
     $author_id = getId();
-
-    if ($author_id === null) {
-        http_response_code(400);
-        die('Vous devez définir un paramètre id valide dans l\'url');
-    }
 
     $author = getAuthors($author_id);
 

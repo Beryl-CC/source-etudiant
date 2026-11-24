@@ -3,7 +3,7 @@ define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
 // config + helpers
 require_once DOCUMENT_ROOT . '/database/database.php';
-require_once DOCUMENT_ROOT . '/function/get-id.php';
+require_once DOCUMENT_ROOT . '/controllers/get-id.php';
 
 // models
 require_once DOCUMENT_ROOT . '/models/books.php';
