@@ -1,4 +1,14 @@
-<?php 
+<?php
+
+function list_ctrl()
+{
+    $books = getAll();
+
+    $title = 'Accueil';
+    $heading = 'Catalogue des livres';
+
+    require DOCUMENT_ROOT . '/templates/books/list.php';
+}
 
 function book_ctrl()
 {

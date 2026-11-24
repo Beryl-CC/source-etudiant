@@ -18,7 +18,7 @@ require DOCUMENT_ROOT . "/templates/header.php";
                     <?= $book['title'] ?>
                 </h2>
                 <div class="book-card__body">
-                    <h3 class="book-card__subheading"><a href="/pages/author.php?id=<?= $book['author_id'] ?>">
+                    <h3 class="book-card__subheading"><a href="/index.php?page=author&id=<?= $book['author_id'] ?>">
                             <i>
                                 <?= $book['name'] ?>
                             </i>
@@ -29,8 +29,8 @@ require DOCUMENT_ROOT . "/templates/header.php";
                     </p>
                 </div>
                 <div class="book-card__footer">
-                    <a href="/pages/book.php?id=<?= $book['id'] ?>">En savoir plus</a>
-                    <form id="form-<?= $book['id'] ?>" action="/pages/delete-book.php" method="post">
+                    <a href="/index.php?page=book&id=<?= $book['id'] ?>">En savoir plus</a>
+                    <form id="form-<?= $book['id'] ?>" action="/index.php?page=delete" method="post">
                         <input type="hidden" name="id" value="<?= $book['id'] ?>">
                         <button>Supprimer</button>
                     </form>
