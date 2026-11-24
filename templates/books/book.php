@@ -5,19 +5,9 @@ require DOCUMENT_ROOT . "/database/database.php";
 require DOCUMENT_ROOT . "/function/get-id.php";
 require DOCUMENT_ROOT . "/function/books.php";
 
-$book_id = getId();
-
-$book = getBooks($book_id);
-
-if (!$book) {
-    http_response_code(404);
-    die('Livre introuvable');
-}
-
 $title = $book['title'];
 
 $heading = $book['title'];
-
 
 require DOCUMENT_ROOT . "/templates/header.php";
 
