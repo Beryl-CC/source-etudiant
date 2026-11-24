@@ -8,7 +8,7 @@ require DOCUMENT_ROOT . "/templates/header.php";
     <header class="header">
         <div class="header__container">
             <a href="index.php"><img src="./assets/img/open-book.svg" alt="logo livre"></a>
-            <h1><?= $heading ?></h1>
+            <h1>Catalogue des livres</h1>
         </div>
     </header>
     <main>
@@ -17,7 +17,6 @@ require DOCUMENT_ROOT . "/templates/header.php";
                 <h2 class="book-card__heading">
                     <?= $book['title'] ?>
                 </h2>
-                <!-- on crée un lien vers la page d'un auteur -->
                 <div class="book-card__body">
                     <h3 class="book-card__subheading"><a href="/pages/author.php?id=<?= $book['author_id'] ?>">
                             <i>
