@@ -1,0 +1,21 @@
+<?php
+
+// controllers/authors.php
+function author_ctrl()
+{
+    $author_id = getId();
+
+    $author = getAuthors($author_id);
+
+    if (!$author) {
+        http_response_code(404);
+        die('Auteur introuvable');
+    }
+
+    $books = getBooksByAuthor($author_id);
+
+    $title = $author['name'];
+    $heading = $author['name'];
+
+    require DOCUMENT_ROOT . '/templates/authors/author.php';
+}
