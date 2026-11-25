@@ -1,9 +1,3 @@
-<?php
-
-require DOCUMENT_ROOT . "/templates/header.php";
-
-?>
-
 <body>
     <header class="header">
         <div class="header__container">
@@ -26,13 +20,6 @@ require DOCUMENT_ROOT . "/templates/header.php";
             <a href="<?= $book['website'] ?>">site internet</a>
         </section>
     </main>
-
-<?php
-
-    require DOCUMENT_ROOT . "/templates/footer.php";
-
-?>
-
 </body>
 
 </html>

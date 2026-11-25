@@ -1,5 +1,7 @@
 <?php
 
+require_once DOCUMENT_ROOT . '/utils/renderView.php';
+
 function list_ctrl()
 {
     $books = getAll();
@@ -7,7 +9,7 @@ function list_ctrl()
     $title = 'Accueil';
     $heading = 'Catalogue des livres';
 
-    require DOCUMENT_ROOT . '/templates/books/list.php';
+    renderView('books/list', compact('title', 'heading', 'books'));
 }
 
 function book_ctrl()
@@ -24,7 +26,7 @@ function book_ctrl()
     $title = $book['title'];
     $heading = $book['title'];
 
-    require DOCUMENT_ROOT . '/templates/books/book.php';
+    renderView('books/book', compact('title', 'heading', 'book'));
 }
 
 function delete_ctrl()

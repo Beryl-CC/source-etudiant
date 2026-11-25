@@ -1,6 +1,7 @@
 <?php
 
-// controllers/authors.php
+require_once DOCUMENT_ROOT . '/utils/renderView.php';
+
 function author_ctrl()
 {
     $author_id = getId();
@@ -17,5 +18,5 @@ function author_ctrl()
     $title = $author['name'];
     $heading = $author['name'];
 
-    require DOCUMENT_ROOT . '/templates/authors/author.php';
+    renderView('authors/author', compact('title', 'heading', 'author', 'books'));
 }
