@@ -1,9 +1,3 @@
-<?php
-
-require DOCUMENT_ROOT . "/templates/header.php";
-
-?>
-
 <body>
     <header class="header">
         <div class="header__container">
@@ -38,12 +32,7 @@ require DOCUMENT_ROOT . "/templates/header.php";
             </div>
         <?php endforeach; ?>
     </main>
-    
-<?php
 
-    require DOCUMENT_ROOT . "/templates/footer.php";
-
-?>
     <script src="assets/js/script.js"></script>
 </body>
 
