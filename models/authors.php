@@ -1,6 +1,6 @@
 <?php
 
-class Author
+class Authors
 {
     public function getAuthors(int $author_id): array|false
     {
