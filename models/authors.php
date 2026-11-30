@@ -1,11 +1,16 @@
 <?php
 
-function getAuthors(int $author_id): array|false
+class Authors
 {
-    global $pdo;
+    public function getAuthors(int $author_id): array|false
+    {
+        global $pdo;
+    
+        $stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
+        $stmt->execute([$author_id]);
+    
+        return $stmt->fetch();
+    }
+ 
 
-    $stmt = $pdo->prepare('SELECT * FROM `authors` WHERE `id` = ?');
-    $stmt->execute([$author_id]);
-
-    return $stmt->fetch();
 }
