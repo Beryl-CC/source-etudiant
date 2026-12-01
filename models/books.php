@@ -5,7 +5,7 @@ namespace LaManu\Models;
 class Books{
 
     
-    public function getAll(): array
+    public static function getAll(): array
     {
         global $pdo;
     
@@ -19,7 +19,7 @@ class Books{
         return $stmt->fetchAll();
     }
     
-    public function getBooks(int $book_id): array|false
+    public static function getBooks(int $book_id): array|false
     {
         global $pdo;
     
@@ -34,7 +34,7 @@ class Books{
         return $stmt->fetch();
     }
     
-    public function getBooksByAuthor(int $author_id): array
+    public static function getBooksByAuthor(int $author_id): array
     {
         global $pdo;
     
@@ -44,7 +44,7 @@ class Books{
         return $stmt->fetchAll();
     }
     
-    public function deleteBook(int $book_id): bool
+    public static function deleteBook(int $book_id): bool
     {
         global $pdo;
     

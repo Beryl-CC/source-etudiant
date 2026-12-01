@@ -1,24 +1,29 @@
 <?php
 
 namespace LaManu\Controllers;
+use LaManu\Models\Authors;
+use LaManu\Models\Books;
 require_once DOCUMENT_ROOT . '/utils/renderView.php';
 
+class Author{
 
-function author_ctrl()
-{
-    $author_id = getId();
+    function author_ctrl()
+    {
+        $author_id = getId();
 
-    $author = getAuthors($author_id);
+        $author = Authors::getAuthors($author_id);
 
-    if (!$author) {
-        http_response_code(404);
-        die('Auteur introuvable');
+        if (!$author) {
+            http_response_code(404);
+            die('Auteur introuvable');
+        }
+
+        $books = Books::getBooksByAuthor($author_id);
+
+        $title = $author['name'];
+        $heading = $author['name'];
+
+        renderView('authors/author', compact('title', 'heading', 'author', 'books'));
     }
 
-    $books = getBooksByAuthor($author_id);
-
-    $title = $author['name'];
-    $heading = $author['name'];
-
-    renderView('authors/author', compact('title', 'heading', 'author', 'books'));
 }

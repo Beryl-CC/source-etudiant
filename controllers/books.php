@@ -1,11 +1,12 @@
 <?php
 
 namespace LaManu\Controllers;
+use LaManu\Models\Books;
 require_once DOCUMENT_ROOT . '/utils/renderView.php';
 
 function list_ctrl()
 {
-    $books = getAll();
+    $books = Books::getAll();
 
     $title = 'Accueil';
     $heading = 'Catalogue des livres';
@@ -17,7 +18,7 @@ function book_ctrl()
 {
     $book_id = getId();
 
-    $book = getBooks($book_id);
+    $book = Books::getBooks($book_id);
 
     if (!$book) {
         http_response_code(404);
@@ -42,7 +43,7 @@ function delete_ctrl()
         die("Vous devez renseigner un id valide");
     }
 
-    deleteBook((int) $book_id);
+    Books::deleteBook((int) $book_id);
 
     header('Location: /index.php');
     exit();
