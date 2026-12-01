@@ -1,5 +1,7 @@
 <?php
 
+namespace LaManu\Controllers;
+
 function getId() : ?int {
     $id = null; 
 

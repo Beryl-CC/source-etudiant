@@ -1,5 +1,7 @@
 <?php
 
+namespace LaManu\Models;
+
 class Authors
 {
     public function getAuthors(int $author_id): array|false

@@ -1,6 +1,8 @@
 <?php
 
+namespace LaManu\Controllers;
 require_once DOCUMENT_ROOT . '/utils/renderView.php';
+
 
 function author_ctrl()
 {

@@ -1,4 +1,7 @@
 <?php
+
+namespace LaManu\Models;
+
 class Books{
 
     
