@@ -12,7 +12,7 @@ class Author{
     private Books $booksModel;
 
 
-    public function __constrcut()
+    public function __construct()
     {
         $this->authorsModel = new Authors();
         $this->booksModel = new Books();
