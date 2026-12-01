@@ -2,7 +2,7 @@
 
 namespace LaManu\Controllers;
 use LaManu\Models\Books;
-use LaManu\Controllers\GetId;
+use LaManu\Utils\GetId;
 use LaManu\Utils\ViewsUtil;
 
 class Book {
