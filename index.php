@@ -1,21 +1,19 @@
 <?php
-define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
-
+require 'vendor/autoload.php';
 use LaManu\Controllers\Author;
 use LaManu\Controllers\Book;
 
-use LaManu\Models\Authors;
-use LaManu\Models\Books;
+define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
-$authorsModel = new Authors();
-$booksModel = new Books();
+$authorModel = new Author();
+$bookModel = new Book();
 
 $page = $_GET['page'] ?? '';
 
 match ($page) {
-    '', 'home' => $this->booksModel->list_ctrl(),
-    'book'     => $this->booksModel->book_ctrl(),
-    'author'   => $this->authorsModel->author_ctrl(),
-    'delete'   => $this->booksModel->delete_ctrl(),
-    default    => $this->booksModel->list_ctrl()
+    '', 'home' => $bookModel->list_ctrl(),
+    'book'     => $bookModel->book_ctrl(),
+    'author'   => $authorModel->author_ctrl(),
+    'delete'   => $bookModel->delete_ctrl(),
+    default    => $bookModel->list_ctrl()
 };
