@@ -1,0 +1,15 @@
+{
+    "name": "beryl/source-etudiant",
+    "autoload": {
+        "psr-4": {
+            "LaManu\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Cuvillier--Couvreur Béryl",
+            "email": "beryl.cuvillier@gmail.com"
+        }
+    ],
+    "require": {}
+}
