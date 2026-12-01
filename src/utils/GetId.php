@@ -1,6 +1,6 @@
 <?php
 
-namespace LaManu\Controllers;
+namespace LaManu\Utils;
 
 class GetId
 {

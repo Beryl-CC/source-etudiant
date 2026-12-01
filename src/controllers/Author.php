@@ -3,12 +3,13 @@
 namespace LaManu\Controllers;
 use LaManu\Models\Authors;
 use LaManu\Models\Books;
-use LaManu\Controllers\GetId;
+use LaManu\Utils\GetId;
 use LaManu\Utils\ViewsUtil;
 
 class Author{
 
     private Authors $authorsModel;
+
 
     public function __constrcut()
     {
