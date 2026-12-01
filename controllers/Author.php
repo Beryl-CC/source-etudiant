@@ -7,7 +7,7 @@ require_once DOCUMENT_ROOT . '/utils/renderView.php';
 
 class Author{
 
-    function author_ctrl()
+    public static function author_ctrl()
     {
         $author_id = getId();
 
