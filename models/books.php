@@ -1,13 +1,14 @@
 <?php
 
 namespace LaManu\Models;
+use LaManu\DataBase\DataBase;
 
 class Books{
 
     
     public static function getAll(): array
     {
-        global $pdo;
+        $pdo = DataBase::connexionPdo();
     
         $stmt = $pdo->query('
             SELECT `books`.*, `authors`.`name`
@@ -21,7 +22,7 @@ class Books{
     
     public static function getBooks(int $book_id): array|false
     {
-        global $pdo;
+        $pdo = DataBase::connexionPdo();
     
         $stmt = $pdo->prepare('
             SELECT `books`.*, `authors`.`name`
@@ -36,7 +37,7 @@ class Books{
     
     public static function getBooksByAuthor(int $author_id): array
     {
-        global $pdo;
+        $pdo = DataBase::connexionPdo();
     
         $stmt = $pdo->prepare('SELECT * FROM `books` WHERE `author_id` = ? ORDER BY `title` ASC');
         $stmt->execute([$author_id]);
@@ -46,7 +47,7 @@ class Books{
     
     public static function deleteBook(int $book_id): bool
     {
-        global $pdo;
+        $pdo = DataBase::connexionPdo();
     
         $stmt = $pdo->prepare('DELETE FROM `books` WHERE `id` = ?');
     
