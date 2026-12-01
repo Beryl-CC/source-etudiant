@@ -3,7 +3,7 @@
 namespace LaManu\Controllers;
 use LaManu\Models\Books;
 use LaManu\Controllers\GetId;
-require_once DOCUMENT_ROOT . '/utils/renderView.php';
+use LaManu\Utils\ViewsUtil;
 
 class Book {
 
@@ -14,7 +14,7 @@ class Book {
         $title = 'Accueil';
         $heading = 'Catalogue des livres';
 
-        renderView('books/list', compact('title', 'heading', 'books'));
+        ViewsUtil::renderView('books/list', compact('title', 'heading', 'books'));
     }
 
     public static function book_ctrl()
@@ -31,7 +31,7 @@ class Book {
         $title = $book['title'];
         $heading = $book['title'];
 
-        renderView('books/book', compact('title', 'heading', 'book'));
+        ViewsUtil::renderView('books/book', compact('title', 'heading', 'book'));
     }
 
     public static function delete_ctrl()

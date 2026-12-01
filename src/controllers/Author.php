@@ -4,16 +4,22 @@ namespace LaManu\Controllers;
 use LaManu\Models\Authors;
 use LaManu\Models\Books;
 use LaManu\Controllers\GetId;
-
-require_once DOCUMENT_ROOT . '/utils/renderView.php';
+use LaManu\Utils\ViewsUtil;
 
 class Author{
 
-    public static function author_ctrl()
+    private Authors $authorsModel;
+
+    public function __constrcut()
+    {
+        $this->authorsModel = new Authors();
+    }
+
+    public function author_ctrl()
     {
         $author_id = GetId::getId();
 
-        $author = Authors::getAuthors($author_id);
+        $author = $this->authorsModel->getAuthors($author_id);
 
         if (!$author) {
             http_response_code(404);
@@ -25,7 +31,7 @@ class Author{
         $title = $author['name'];
         $heading = $author['name'];
 
-        renderView('authors/author', compact('title', 'heading', 'author', 'books'));
+        ViewsUtil::renderView('authors/author', compact('title', 'heading', 'author', 'books'));
     }
 
 }
