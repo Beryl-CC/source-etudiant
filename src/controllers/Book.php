@@ -7,9 +7,16 @@ use LaManu\Utils\ViewsUtil;
 
 class Book {
 
-    public static function list_ctrl()
+    private Books $booksModel;
+
+    public function __construct()
     {
-        $books = Books::getAll();
+        $this->booksModel = new Books();
+    }
+
+    public function list_ctrl()
+    {
+        $books = $this->booksModel->getAll();
 
         $title = 'Accueil';
         $heading = 'Catalogue des livres';
@@ -17,11 +24,11 @@ class Book {
         ViewsUtil::renderView('books/list', compact('title', 'heading', 'books'));
     }
 
-    public static function book_ctrl()
+    public function book_ctrl()
     {
         $book_id = GetId::getId();
 
-        $book = Books::getBooks($book_id);
+        $book = $this->booksModel->getBooks($book_id);
 
         if (!$book) {
             http_response_code(404);
@@ -34,7 +41,7 @@ class Book {
         ViewsUtil::renderView('books/book', compact('title', 'heading', 'book'));
     }
 
-    public static function delete_ctrl()
+    public function delete_ctrl()
     {
         $book_id = null;
 
@@ -46,7 +53,7 @@ class Book {
             die("Vous devez renseigner un id valide");
         }
 
-        Books::deleteBook((int) $book_id);
+        $this->booksModel->deleteBook((int) $book_id);
 
         header('Location: /index.php');
         exit();
