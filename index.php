@@ -1,26 +1,20 @@
 <?php
+
+require 'vendor/autoload.php';
+use LaManu\Controllers\Author;
+use LaManu\Controllers\Book;
+
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
-
-require_once DOCUMENT_ROOT . '/database/database.php';
-require_once DOCUMENT_ROOT . '/controllers/get-id.php';
-
-
-require_once DOCUMENT_ROOT . '/models/books.php';
-require_once DOCUMENT_ROOT . '/models/authors.php';
-
-
-require_once DOCUMENT_ROOT . '/controllers/books.php';
-require_once DOCUMENT_ROOT . '/controllers/authors.php';
-
-require_once DOCUMENT_ROOT . '/utils/renderView.php';
+$authorModel = new Author();
+$bookModel = new Book();
 
 $page = $_GET['page'] ?? '';
 
 match ($page) {
-    '', 'home' => list_ctrl(),
-    'book'     => book_ctrl(),
-    'author'   => author_ctrl(),
-    'delete'   => delete_ctrl(),
-    default    => list_ctrl()
+    '', 'home' => $bookModel->list_ctrl(),
+    'book'     => $bookModel->book_ctrl(),
+    'author'   => $authorModel->author_ctrl(),
+    'delete'   => $bookModel->delete_ctrl(),
+    default    => $bookModel->list_ctrl()
 };
