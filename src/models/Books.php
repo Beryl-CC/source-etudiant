@@ -5,7 +5,6 @@ use LaManu\DataBase\DataBase;
 
 class Books{
 
-    
     public static function getAll(): array
     {
         $pdo = DataBase::connexionPdo();

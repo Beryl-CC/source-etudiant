@@ -9,11 +9,13 @@ use LaManu\Utils\ViewsUtil;
 class Author{
 
     private Authors $authorsModel;
+    private Books $booksModel;
 
 
     public function __constrcut()
     {
         $this->authorsModel = new Authors();
+        $this->booksModel = new Books();
     }
 
     public function author_ctrl()
@@ -27,7 +29,7 @@ class Author{
             die('Auteur introuvable');
         }
 
-        $books = Books::getBooksByAuthor($author_id);
+        $books = $this->booksModel->getBooksByAuthor($author_id);
 
         $title = $author['name'];
         $heading = $author['name'];
