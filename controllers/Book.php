@@ -2,6 +2,7 @@
 
 namespace LaManu\Controllers;
 use LaManu\Models\Books;
+use LaManu\Controllers\GetId;
 require_once DOCUMENT_ROOT . '/utils/renderView.php';
 
 class Book {
@@ -18,7 +19,7 @@ class Book {
 
     public static function book_ctrl()
     {
-        $book_id = getId();
+        $book_id = GetId::getId();
 
         $book = Books::getBooks($book_id);
 

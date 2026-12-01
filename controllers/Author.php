@@ -3,13 +3,15 @@
 namespace LaManu\Controllers;
 use LaManu\Models\Authors;
 use LaManu\Models\Books;
+use LaManu\Controllers\GetId;
+
 require_once DOCUMENT_ROOT . '/utils/renderView.php';
 
 class Author{
 
     public static function author_ctrl()
     {
-        $author_id = getId();
+        $author_id = GetId::getId();
 
         $author = Authors::getAuthors($author_id);
 
