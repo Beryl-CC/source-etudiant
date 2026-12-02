@@ -1,4 +1,3 @@
-// on attend le chargement du DOM avec d'exécuter le code js
 window.addEventListener('DOMContentLoaded', function () {
     const forms = document.querySelectorAll('form');
     forms.forEach(function (form) {
@@ -14,7 +13,6 @@ window.addEventListener('DOMContentLoaded', function () {
             }).then(function (isConfirm) {
                 if (isConfirm) {
                     console.log('suppression confirmée', form);
-                    // soumission du formulaire par le code
                     form.submit();
                 }
             });
