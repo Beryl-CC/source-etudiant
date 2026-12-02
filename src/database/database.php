@@ -1,6 +1,6 @@
 <?php
 
-namespace LaManu\DataBase;
+namespace Library\DataBase;
 use PDO;
 
 class DataBase {

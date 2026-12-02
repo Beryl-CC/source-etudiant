@@ -1,9 +1,9 @@
 <?php
 
-namespace LaManu\Controllers;
-use LaManu\Models\Books;
-use LaManu\Utils\GetId;
-use LaManu\Utils\ViewsUtil;
+namespace Library\Controllers;
+use Library\Models\Books;
+use Library\Utils\GetId;
+use Library\Utils\ViewsUtil;
 
 class Book {
 

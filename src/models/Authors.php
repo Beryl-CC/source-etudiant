@@ -1,7 +1,7 @@
 <?php
 
-namespace LaManu\Models;
-use LaManu\DataBase\DataBase;
+namespace Library\Models;
+use Library\DataBase\DataBase;
 
 class Authors
 {

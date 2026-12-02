@@ -1,6 +1,6 @@
 <?php
 
-namespace LaManu\Utils;
+namespace Library\Utils;
 
 class ViewsUtil {
 

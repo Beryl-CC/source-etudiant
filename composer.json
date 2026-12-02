@@ -2,7 +2,7 @@
     "name": "beryl/source-etudiant",
     "autoload": {
         "psr-4": {
-            "LaManu\\": "src/"
+            "Library\\": "src/"
         }
     },
     "authors": [
