@@ -42,7 +42,7 @@ library.sql      Schéma et jeu de données
 
 ## Technologies
 
-PHP, SQLite (PDO), Composer (PSR-4, namespace `LaManu\`), SCSS, SweetAlert2.
+PHP, SQLite (PDO), Composer (PSR-4, namespace `Library\`), SCSS, SweetAlert2.
 
 ## Auteur
 
