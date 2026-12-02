@@ -1,8 +1,8 @@
 <?php
 
 require 'vendor/autoload.php';
-use LaManu\Controllers\Author;
-use LaManu\Controllers\Book;
+use Library\Controllers\Author;
+use Library\Controllers\Book;
 
 define('DOCUMENT_ROOT', $_SERVER['DOCUMENT_ROOT']);
 
